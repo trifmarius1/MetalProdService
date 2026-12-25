@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, Moon, Sun, X, ArrowUpRight } from "lucide-react";
 import { UI, type Locale } from "../data/content";
+import { BrandLogo } from "./BrandLogo";
 
 interface NavbarProps {
   locale: Locale;
@@ -26,23 +27,13 @@ export function Navbar({ locale, onLocaleChange, isLight, onToggleTheme }: Navba
     <header className="sticky top-0 z-50 border-b border-hairline bg-glass">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}
-        <a href="#top" className="group flex items-center gap-3">
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#E0823D]/40 bg-[#E0823D]/12 text-[#E0823D] transition group-hover:scale-105">
-            <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none" aria-hidden="true">
-              <path
-                d="M16 3.5l2.1 2.9 3.5-.6.8 3.5 3.3 1.3-1 3.4 2.3 2.7-2.3 2.7 1 3.4-3.3 1.3-.8 3.5-3.5-.6L16 28.5l-2.1-2.9-3.5.6-.8-3.5-3.3-1.3 1-3.4L5 15.3l2.3-2.7-1-3.4 3.3-1.3.8-3.5 3.5.6L16 3.5z"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinejoin="round"
-              />
-              <circle cx="16" cy="16" r="4.5" stroke="currentColor" strokeWidth="1.8" />
-            </svg>
-          </div>
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-sm font-bold tracking-tight text-primary sm:text-base">
-              METAL PROD <span className="text-copper">SERVICE</span>
+        <a href="#top" id="logo-home" className="group flex min-w-0 items-center gap-2.5" aria-label="Metal Prod Service — acasă">
+          <BrandLogo idPrefix="nav-logo" size={46} className="shrink-0 transition group-hover:scale-105" />
+          <div className="flex min-w-0 flex-col leading-none">
+            <span className="font-display whitespace-nowrap text-[13px] font-black tracking-tight text-primary sm:text-[0.95rem]">
+              METAL PROD <span className="mps-wordmark-service">SERVICE</span>
             </span>
-            <span className="font-mono-tech mt-0.5 text-[10px] uppercase tracking-widest text-muted">
+            <span className="font-mono-tech mt-0.5 hidden text-[10px] uppercase tracking-[0.16em] text-muted sm:block">
               CNC • STRUNG • SATU MARE
             </span>
           </div>

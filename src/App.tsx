@@ -14,6 +14,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Navbar } from "./components/Navbar";
+import { BrandLogo } from "./components/BrandLogo";
 import { CncViewport3D } from "./components/CncViewport3D";
 import { RfqSection } from "./components/RfqSection";
 import { assetUrl, MACHINES, PRODUCTS, UI, type Locale, type ProductItem } from "./data/content";
@@ -476,11 +477,14 @@ export function App() {
       {/* FOOTER */}
       <footer className="border-t border-hairline py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div>
-            <div className="font-display text-sm font-bold text-primary">
-              METAL PROD <span className="text-copper">SERVICE</span> S.R.L.
+          <div className="flex items-center gap-3">
+            <BrandLogo idPrefix="footer-logo" size={48} className="shrink-0" />
+            <div>
+              <div className="font-display text-sm font-black tracking-tight text-primary">
+                METAL PROD <span className="mps-wordmark-service">SERVICE</span> S.R.L.
+              </div>
+              <p className="mt-1 text-xs text-secondary">{t.footer.tagline}</p>
             </div>
-            <p className="mt-1 text-xs text-secondary">{t.footer.tagline}</p>
           </div>
           <div className="flex flex-col items-start gap-1 text-xs text-muted sm:items-end">
             <span className="inline-flex items-center gap-1.5 text-secondary">

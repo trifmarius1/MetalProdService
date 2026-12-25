@@ -120,3 +120,73 @@ html.light .hero-radial-glow {
     radial-gradient(60% 50% at 75% 32%, rgba(200, 100, 32, 0.09) 0%, transparent 70%),
     radial-gradient(45% 45% at 22% 18%, rgba(2, 132, 199, 0.07) 0%, transparent 72%);
 }
+
+.mps-logo-mark {
+  display: block;
+  overflow: visible;
+}
+
+.mps-logo-ring {
+  transform-origin: 50px 50px;
+  animation: mps-logo-spin 14s linear infinite;
+}
+
+.mps-logo-arc {
+  filter: drop-shadow(0 0 6px rgba(2, 132, 199, 0.55));
+}
+
+.mps-logo-core {
+  transform-origin: 50px 38px;
+  animation: mps-logo-pulse 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px #f59e0b);
+}
+
+.mps-logo-m {
+  stroke: #f8fafc;
+  stroke-dasharray: 180;
+  animation: mps-logo-mill 2.6s ease-in-out infinite alternate;
+}
+
+html.light .mps-logo-m {
+  stroke: #0f172a;
+}
+
+.mps-wordmark-service {
+  margin-left: 0.35em;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+}
+
+html.light .mps-wordmark-service {
+  color: #0284c7;
+}
+
+@keyframes mps-logo-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mps-logo-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: 0.82; }
+}
+
+@keyframes mps-logo-mill {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 36; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mps-logo-ring,
+  .mps-logo-core,
+  .mps-logo-m {
+    animation: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .mps-logo-mark {
+    width: 40px;
+    height: 40px;
+  }
+}
