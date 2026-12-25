@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #070a0f;
+    --bg-surface: #0d121b;
+    --bg-elevated: #131b29;
+    --bg-glass: rgba(11, 16, 25, 0.78);
+    --border-hairline: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.26);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-copper: #e0823d;
+    --accent-copper-bright: #f59e0b;
+    --accent-cyan: #38bdf8;
+    --grid-line: rgba(148, 163, 184, 0.045);
+  }
+
+  html.light {
+    --bg-canvas: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f1f5f9;
+    --bg-glass: rgba(248, 250, 252, 0.84);
+    --border-hairline: rgba(15, 23, 42, 0.1);
+    --border-strong: rgba(15, 23, 42, 0.2);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent-copper: #c86420;
+    --accent-copper-bright: #d97706;
+    --accent-cyan: #0284c7;
+    --grid-line: rgba(15, 23, 42, 0.045);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-copper);
+    outline-offset: 2px;
+  }
+}
+
+.bg-canvas {
+  background-color: var(--bg-canvas);
+}
+
+.bg-surface {
+  background-color: var(--bg-surface);
+}
+
+.bg-elevated {
+  background-color: var(--bg-elevated);
+}
+
+.bg-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.border-hairline {
+  border-color: var(--border-hairline);
+}
+
+.border-strong {
+  border-color: var(--border-strong);
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-copper {
+  color: var(--accent-copper);
+}
+
+.text-cyan-tech {
+  color: var(--accent-cyan);
+}
+
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hero-radial-glow {
+  background:
+    radial-gradient(60% 50% at 75% 32%, rgba(224, 130, 61, 0.13) 0%, transparent 70%),
+    radial-gradient(45% 45% at 22% 18%, rgba(56, 189, 248, 0.09) 0%, transparent 72%);
+}
+
+html.light .hero-radial-glow {
+  background:
+    radial-gradient(60% 50% at 75% 32%, rgba(200, 100, 32, 0.09) 0%, transparent 70%),
+    radial-gradient(45% 45% at 22% 18%, rgba(2, 132, 199, 0.07) 0%, transparent 72%);
+}
